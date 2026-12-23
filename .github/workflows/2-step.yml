@@ -163,20 +163,16 @@ jobs:
           issue-number: ${{ env.ISSUE_NUMBER }}
           comment-id: ${{ steps.find-last-comment.outputs.comment-id }}
           edit-mode: replace
-          file: exercise-toolkit/markdown-templates/step-feedback/step-results-table.md
+          file: .github/templates/step-results-table.md
           vars: |
             step_number: 2
+            all_passed: ${{ steps.check-plan-file.outcome == 'success' && steps.check-project-pulse.outcome == 'success' && steps.check-designer.outcome == 'success' && steps.check-coder.outcome == 'success' && steps.check-index-file-reference.outcome == 'success' && steps.check-styles-file-reference.outcome == 'success' && steps.check-data-file-reference.outcome == 'success' && steps.check-launch-file-reference.outcome == 'success' && steps.check-dependencies.outcome == 'success' && steps.check-ordering.outcome == 'success' && steps.check-validation.outcome == 'success' }}
             results_table:
-              - description: "Checked for docs/project-pulse-plan.md"
-                passed: ${{ steps.check-plan-file.outcome == 'success' }}
-              - description: "Checked for Project Pulse planning details"
-                passed: ${{ steps.check-project-pulse.outcome == 'success' && steps.check-designer.outcome == 'success' && steps.check-coder.outcome == 'success' }}
-              - description: "Checked for app file assignments"
-                passed: ${{ steps.check-index-file-reference.outcome == 'success' && steps.check-styles-file-reference.outcome == 'success' && steps.check-data-file-reference.outcome == 'success' }}
-              - description: "Checked for launch configuration assignment"
-                passed: ${{ steps.check-launch-file-reference.outcome == 'success' }}
-              - description: "Checked for dependencies, ordering, and validation"
-                passed: ${{ steps.check-dependencies.outcome == 'success' && steps.check-ordering.outcome == 'success' && steps.check-validation.outcome == 'success' }}
+              - "${{ steps.check-plan-file.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for docs/project-pulse-plan.md"
+              - "${{ steps.check-project-pulse.outcome == 'success' && steps.check-designer.outcome == 'success' && steps.check-coder.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for Project Pulse planning details"
+              - "${{ steps.check-index-file-reference.outcome == 'success' && steps.check-styles-file-reference.outcome == 'success' && steps.check-data-file-reference.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for app file assignments"
+              - "${{ steps.check-launch-file-reference.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for launch configuration assignment"
+              - "${{ steps.check-dependencies.outcome == 'success' && steps.check-ordering.outcome == 'success' && steps.check-validation.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for dependencies, ordering, and validation"
 
       - name: Fail job if not all checks passed
         if: contains(steps.*.outcome, 'failure')

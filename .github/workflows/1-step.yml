@@ -182,34 +182,23 @@ jobs:
           issue-number: ${{ env.ISSUE_NUMBER }}
           comment-id: ${{ steps.find-last-comment.outputs.comment-id }}
           edit-mode: replace
-          file: exercise-toolkit/markdown-templates/step-feedback/step-results-table.md
+          file: .github/templates/step-results-table.md
           vars: |
             step_number: 1
+            all_passed: ${{ steps.check-agent-team-file.outcome == 'success' && steps.check-orchestrator-agent.outcome == 'success' && steps.check-planner-agent.outcome == 'success' && steps.check-coder-agent.outcome == 'success' && steps.check-designer-agent.outcome == 'success' && steps.check-orchestrator.outcome == 'success' && steps.check-planner.outcome == 'success' && steps.check-coder.outcome == 'success' && steps.check-designer.outcome == 'success' && steps.check-opus-model.outcome == 'success' && steps.check-gpt-model.outcome == 'success' && steps.check-gemini-model.outcome == 'success' && steps.check-agent-definition-reference.outcome == 'success' && steps.check-project-pulse.outcome == 'success' }}
             results_table:
-              - description: "Checked for docs/agent-team.md"
-                passed: ${{ steps.check-agent-team-file.outcome == 'success' }}
-              - description: "Checked for the Orchestrator agent definition"
-                passed: ${{ steps.check-orchestrator-agent.outcome == 'success' }}
-              - description: "Checked for the Planner agent definition"
-                passed: ${{ steps.check-planner-agent.outcome == 'success' }}
-              - description: "Checked for the Coder agent definition"
-                passed: ${{ steps.check-coder-agent.outcome == 'success' }}
-              - description: "Checked for the Designer agent definition"
-                passed: ${{ steps.check-designer-agent.outcome == 'success' }}
-              - description: "Checked for the Orchestrator role"
-                passed: ${{ steps.check-orchestrator.outcome == 'success' }}
-              - description: "Checked for the Planner role"
-                passed: ${{ steps.check-planner.outcome == 'success' }}
-              - description: "Checked for the Coder role"
-                passed: ${{ steps.check-coder.outcome == 'success' }}
-              - description: "Checked for the Designer role"
-                passed: ${{ steps.check-designer.outcome == 'success' }}
-              - description: "Checked for the updated model assignments"
-                passed: ${{ steps.check-opus-model.outcome == 'success' && steps.check-gpt-model.outcome == 'success' && steps.check-gemini-model.outcome == 'success' }}
-              - description: "Checked that the summary references .github/agents"
-                passed: ${{ steps.check-agent-definition-reference.outcome == 'success' }}
-              - description: "Checked for Project Pulse context"
-                passed: ${{ steps.check-project-pulse.outcome == 'success' }}
+              - "${{ steps.check-agent-team-file.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for docs/agent-team.md"
+              - "${{ steps.check-orchestrator-agent.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for the Orchestrator agent definition"
+              - "${{ steps.check-planner-agent.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for the Planner agent definition"
+              - "${{ steps.check-coder-agent.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for the Coder agent definition"
+              - "${{ steps.check-designer-agent.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for the Designer agent definition"
+              - "${{ steps.check-orchestrator.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for the Orchestrator role"
+              - "${{ steps.check-planner.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for the Planner role"
+              - "${{ steps.check-coder.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for the Coder role"
+              - "${{ steps.check-designer.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for the Designer role"
+              - "${{ steps.check-opus-model.outcome == 'success' && steps.check-gpt-model.outcome == 'success' && steps.check-gemini-model.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for the updated model assignments"
+              - "${{ steps.check-agent-definition-reference.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked that the summary references .github/agents"
+              - "${{ steps.check-project-pulse.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for Project Pulse context"
 
       - name: Fail job if not all checks passed
         if: contains(steps.*.outcome, 'failure')

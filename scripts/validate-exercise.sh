@@ -129,6 +129,7 @@ for step in 1 2 3 4; do
   require_grep "github\\.event\\.head_commit\\.message != 'Initial commit'" "$file" "Step $step skips template initial commit"
   require_grep 'uses: skills/action-keyphrase-checker@v2' "$file" "Step $step uses the keyphrase checker action"
   require_grep 'uses: \./\.github/actions/file-exists' "$file" "Step $step uses the local file-exists action"
+  require_grep 'file: \.github/templates/step-results-table\.md' "$file" "Step $step uses the local result table template"
 done
 if grep -R 'grep -' .github/workflows; then
   fail "Workflow keyphrase checks should use skills/action-keyphrase-checker@v2 instead of inline grep"
@@ -187,6 +188,7 @@ else
 fi
 
 require_file .github/project-pulse-brief.md
+require_file .github/templates/step-results-table.md
 if [ -e orchestration ]; then
   fail "orchestration directory should not exist in the template"
 else

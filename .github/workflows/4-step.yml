@@ -181,14 +181,13 @@ jobs:
           issue-number: ${{ env.ISSUE_NUMBER }}
           comment-id: ${{ steps.find-last-comment.outputs.comment-id }}
           edit-mode: replace
-          file: exercise-toolkit/markdown-templates/step-feedback/step-results-table.md
+          file: .github/templates/step-results-table.md
           vars: |
             step_number: 4
+            all_passed: ${{ steps.check-final-file.outcome == 'success' && steps.check-project-pulse.outcome == 'success' && steps.check-orchestrator.outcome == 'success' && steps.check-planner.outcome == 'success' && steps.check-coder.outcome == 'success' && steps.check-designer.outcome == 'success' && steps.check-index-file-reference.outcome == 'success' && steps.check-styles-file-reference.outcome == 'success' && steps.check-data-file-reference.outcome == 'success' && steps.check-launch-file-reference.outcome == 'success' && steps.check-launch-name.outcome == 'success' && steps.check-validation.outcome == 'success' && steps.check-handoff.outcome == 'success' }}
             results_table:
-              - description: "Checked for docs/final-handoff.md"
-                passed: ${{ steps.check-final-file.outcome == 'success' }}
-              - description: "Checked for agent names, app files, validation, and final handoff"
-                passed: ${{ steps.check-project-pulse.outcome == 'success' && steps.check-orchestrator.outcome == 'success' && steps.check-planner.outcome == 'success' && steps.check-coder.outcome == 'success' && steps.check-designer.outcome == 'success' && steps.check-index-file-reference.outcome == 'success' && steps.check-styles-file-reference.outcome == 'success' && steps.check-data-file-reference.outcome == 'success' && steps.check-launch-file-reference.outcome == 'success' && steps.check-launch-name.outcome == 'success' && steps.check-validation.outcome == 'success' && steps.check-handoff.outcome == 'success' }}
+              - "${{ steps.check-final-file.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for docs/final-handoff.md"
+              - "${{ steps.check-project-pulse.outcome == 'success' && steps.check-orchestrator.outcome == 'success' && steps.check-planner.outcome == 'success' && steps.check-coder.outcome == 'success' && steps.check-designer.outcome == 'success' && steps.check-index-file-reference.outcome == 'success' && steps.check-styles-file-reference.outcome == 'success' && steps.check-data-file-reference.outcome == 'success' && steps.check-launch-file-reference.outcome == 'success' && steps.check-launch-name.outcome == 'success' && steps.check-validation.outcome == 'success' && steps.check-handoff.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for agent names, app files, validation, and final handoff"
 
       - name: Fail job if not all checks passed
         if: contains(steps.*.outcome, 'failure')

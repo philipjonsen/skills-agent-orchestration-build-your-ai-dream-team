@@ -276,32 +276,22 @@ jobs:
           issue-number: ${{ env.ISSUE_NUMBER }}
           comment-id: ${{ steps.find-last-comment.outputs.comment-id }}
           edit-mode: replace
-          file: exercise-toolkit/markdown-templates/step-feedback/step-results-table.md
+          file: .github/templates/step-results-table.md
           vars: |
             step_number: 3
+            all_passed: ${{ steps.check-index-file.outcome == 'success' && steps.check-styles-file.outcome == 'success' && steps.check-data-file.outcome == 'success' && steps.check-launch-file.outcome == 'success' && steps.check-project-pulse.outcome == 'success' && steps.check-styles-reference.outcome == 'success' && steps.check-data-reference.outcome == 'success' && steps.check-dashboard-styles.outcome == 'success' && steps.check-projects-data.outcome == 'success' && steps.check-project-card-markup.outcome == 'success' && steps.check-status-markup.outcome == 'success' && steps.check-activity-markup.outcome == 'success' && steps.check-priority-markup.outcome == 'success' && steps.check-project-card-styles.outcome == 'success' && steps.check-border-radius.outcome == 'success' && steps.check-box-shadow.outcome == 'success' && steps.check-name-data.outcome == 'success' && steps.check-owner-data.outcome == 'success' && steps.check-status-data.outcome == 'success' && steps.check-activity-data.outcome == 'success' && steps.check-priority-data.outcome == 'success' && steps.check-json.outcome == 'success' && steps.check-launch-json.outcome == 'success' && steps.check-launch-name.outcome == 'success' && steps.check-launch-target.outcome == 'success' }}
             results_table:
-              - description: "Checked for app/index.html"
-                passed: ${{ steps.check-index-file.outcome == 'success' }}
-              - description: "Checked for app/styles.css"
-                passed: ${{ steps.check-styles-file.outcome == 'success' }}
-              - description: "Checked for app/project-data.json"
-                passed: ${{ steps.check-data-file.outcome == 'success' }}
-              - description: "Checked for .vscode/launch.json"
-                passed: ${{ steps.check-launch-file.outcome == 'success' }}
-              - description: "Checked Project Pulse dashboard content"
-                passed: ${{ steps.check-project-pulse.outcome == 'success' && steps.check-styles-reference.outcome == 'success' && steps.check-data-reference.outcome == 'success' && steps.check-dashboard-styles.outcome == 'success' && steps.check-projects-data.outcome == 'success' }}
-              - description: "Checked that the dashboard renders project cards"
-                passed: ${{ steps.check-project-card-markup.outcome == 'success' && steps.check-status-markup.outcome == 'success' && steps.check-activity-markup.outcome == 'success' && steps.check-priority-markup.outcome == 'success' }}
-              - description: "Checked for polished project card styling"
-                passed: ${{ steps.check-project-card-styles.outcome == 'success' && steps.check-border-radius.outcome == 'success' && steps.check-box-shadow.outcome == 'success' }}
-              - description: "Checked project data includes name, owner, status, recent activity, and priority"
-                passed: ${{ steps.check-name-data.outcome == 'success' && steps.check-owner-data.outcome == 'success' && steps.check-status-data.outcome == 'success' && steps.check-activity-data.outcome == 'success' && steps.check-priority-data.outcome == 'success' }}
-              - description: "Checked that project-data.json parses as JSON"
-                passed: ${{ steps.check-json.outcome == 'success' }}
-              - description: "Checked that .vscode/launch.json parses as JSON"
-                passed: ${{ steps.check-launch-json.outcome == 'success' }}
-              - description: "Checked launch configuration file content"
-                passed: ${{ steps.check-launch-name.outcome == 'success' && steps.check-launch-target.outcome == 'success' }}
+              - "${{ steps.check-index-file.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for app/index.html"
+              - "${{ steps.check-styles-file.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for app/styles.css"
+              - "${{ steps.check-data-file.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for app/project-data.json"
+              - "${{ steps.check-launch-file.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for .vscode/launch.json"
+              - "${{ steps.check-project-pulse.outcome == 'success' && steps.check-styles-reference.outcome == 'success' && steps.check-data-reference.outcome == 'success' && steps.check-dashboard-styles.outcome == 'success' && steps.check-projects-data.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked Project Pulse dashboard content"
+              - "${{ steps.check-project-card-markup.outcome == 'success' && steps.check-status-markup.outcome == 'success' && steps.check-activity-markup.outcome == 'success' && steps.check-priority-markup.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked that the dashboard renders project cards"
+              - "${{ steps.check-project-card-styles.outcome == 'success' && steps.check-border-radius.outcome == 'success' && steps.check-box-shadow.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked for polished project card styling"
+              - "${{ steps.check-name-data.outcome == 'success' && steps.check-owner-data.outcome == 'success' && steps.check-status-data.outcome == 'success' && steps.check-activity-data.outcome == 'success' && steps.check-priority-data.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked project data includes name, owner, status, recent activity, and priority"
+              - "${{ steps.check-json.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked that project-data.json parses as JSON"
+              - "${{ steps.check-launch-json.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked that .vscode/launch.json parses as JSON"
+              - "${{ steps.check-launch-name.outcome == 'success' && steps.check-launch-target.outcome == 'success' && '✅ - Pass' || '❌ - Fail' }} | Checked launch configuration file content"
 
       - name: Fail job if not all checks passed
         if: contains(steps.*.outcome, 'failure')
