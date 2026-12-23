@@ -52,7 +52,7 @@ jobs:
           direction: last
 
       - name: Update comment - checking work
-        uses: GrantBirki/comment@v2.1.1
+        uses: GrantBirki/comment@v3.0.3
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
@@ -63,28 +63,28 @@ jobs:
       - name: Check index exists
         id: check-index-file
         continue-on-error: true
-        uses: skills/exercise-toolkit/actions/file-exists@v0.9.3
+        uses: ./.github/actions/file-exists
         with:
           file: app/index.html
 
       - name: Check stylesheet exists
         id: check-styles-file
         continue-on-error: true
-        uses: skills/exercise-toolkit/actions/file-exists@v0.9.3
+        uses: ./.github/actions/file-exists
         with:
           file: app/styles.css
 
       - name: Check data file exists
         id: check-data-file
         continue-on-error: true
-        uses: skills/exercise-toolkit/actions/file-exists@v0.9.3
+        uses: ./.github/actions/file-exists
         with:
           file: app/project-data.json
 
       - name: Check launch configuration exists
         id: check-launch-file
         continue-on-error: true
-        uses: skills/exercise-toolkit/actions/file-exists@v0.9.3
+        uses: ./.github/actions/file-exists
         with:
           file: .vscode/launch.json
 
@@ -270,7 +270,7 @@ jobs:
           case-sensitive: false
 
       - name: Update comment - step results
-        uses: GrantBirki/comment@v2.1.1
+        uses: GrantBirki/comment@v3.0.3
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
@@ -327,7 +327,7 @@ jobs:
           ref: v0.9.3
 
       - name: Create comment - step finished
-        uses: GrantBirki/comment@v2.1.1
+        uses: GrantBirki/comment@v3.0.3
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
@@ -336,14 +336,14 @@ jobs:
             next_step_number: 4
 
       - name: Create comment - add step content
-        uses: GrantBirki/comment@v2.1.1
+        uses: GrantBirki/comment@v3.0.3
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
           file: ${{ env.STEP_4_FILE }}
 
       - name: Create comment - watching for progress
-        uses: GrantBirki/comment@v2.1.1
+        uses: GrantBirki/comment@v3.0.3
         with:
           repository: ${{ env.ISSUE_REPOSITORY }}
           issue-number: ${{ env.ISSUE_NUMBER }}
