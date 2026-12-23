@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A clear, contributor-friendly snapshot of Mona's active projects."
+    />
+    <meta name="theme-color" content="#101b2c" />
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#projects">Skip to project list</a>
+    <div class="page-shell">
+      <header class="masthead">
+        <div class="masthead-top">
+          <a class="wordmark" href="#main" aria-label="Project Pulse home">
+            <span class="wordmark-icon" aria-hidden="true">P</span>
+            <span>MONA'S TEAM</span>
+          </a>
+          <span class="live-indicator">
+            <span class="live-dot" aria-hidden="true"></span>
+            TEAM SNAPSHOT
+          </span>
+        </div>
+
+        <div class="hero">
+          <p class="eyebrow">A little clarity for the work in motion</p>
+          <h1>Project Pulse<span aria-hidden="true">.</span></h1>
+          <p class="hero-copy">
+            See what is moving, who is leading, and where a teammate could lend
+            a hand.
+          </p>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="dashboard" aria-labelledby="projects-heading">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE PORTFOLIO</p>
+              <h2 id="projects-heading">Projects in focus</h2>
+            </div>
+            <p id="project-count" class="project-count" role="status">
+              Loading projects…
+            </p>
+          </div>
+
+          <ul
+            id="projects"
+            class="project-grid"
+            aria-label="Project cards"
+            aria-busy="true"
+          ></ul>
+          <p id="load-error" class="load-error" role="alert" hidden></p>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span class="footer-mark" aria-hidden="true">P</span>
+        <p>Good work moves forward when everyone can see it.</p>
+        <span class="footer-label">PROJECT PULSE · TEAM VIEW</span>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+
+      const projectList = document.querySelector("#projects");
+      const projectCount = document.querySelector("#project-count");
+      const loadError = document.querySelector("#load-error");
+
+      const statusClass = {
+        "On track": "status-on-track",
+        "At risk": "status-at-risk",
+        "Needs attention": "status-needs-attention",
+      };
+
+      function renderProject(project) {
+        const card = document.createElement("li");
+        card.className = "project-card";
+
+        const cardTop = document.createElement("div");
+        cardTop.className = "card-topline";
+
+        const title = document.createElement("h3");
+        title.className = "project-name";
+        title.textContent = project.name;
+
+        const badges = document.createElement("div");
+        badges.className = "card-badges";
+
+        const status = document.createElement("span");
+        status.className = `status-badge ${statusClass[project.status] || "status-default"}`;
+        status.textContent = project.status;
+
+        const priority = document.createElement("span");
+        priority.className = `priority-badge priority-${project.priority.toLowerCase()}`;
+        priority.textContent = `${project.priority} priority`;
+
+        badges.append(status, priority);
+        cardTop.append(title, badges);
+
+        const details = document.createElement("dl");
+        details.className = "project-details";
+
+        const owner = document.createElement("div");
+        owner.className = "project-detail owner-detail";
+        const ownerTerm = document.createElement("dt");
+        ownerTerm.textContent = "Project owner";
+        const ownerDescription = document.createElement("dd");
+        ownerDescription.textContent = project.owner;
+        owner.append(ownerTerm, ownerDescription);
+
+        const activity = document.createElement("div");
+        activity.className = "project-detail activity-detail";
+        const activityTerm = document.createElement("dt");
+        activityTerm.textContent = "Recent activity";
+        const activityDescription = document.createElement("dd");
+        activityDescription.textContent = project.recentActivity;
+        activity.append(activityTerm, activityDescription);
+
+        details.append(owner, activity);
+        card.append(cardTop, details);
+
+        return card;
+      }
+
+      async function loadProjects() {
+        try {
+          const response = await fetch("./project-data.json");
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+          }
+
+          const data = await response.json();
+          if (!data || !Array.isArray(data.projects)) {
+            throw new Error('The project data must contain a "projects" array');
+          }
+
+          if (data.projects.length === 0) {
+            projectCount.textContent = "No projects to show yet.";
+            return;
+          }
+
+          const cards = data.projects.map((project) => {
+            if (
+              !project.name ||
+              !project.owner ||
+              !project.status ||
+              !project.recentActivity ||
+              !project.priority
+            ) {
+              throw new Error("A project is missing a required field");
+            }
+            return renderProject(project);
+          });
+
+          projectList.replaceChildren(...cards);
+          projectCount.textContent = `${cards.length} active ${
+            cards.length === 1 ? "project" : "projects"
+          }`;
+        } catch (error) {
+          console.error("Unable to load Project Pulse data:", error);
+          projectCount.textContent = "Project data unavailable.";
+          loadError.textContent = `Unable to load project-data.json. ${error.message}`;
+          loadError.hidden = false;
+        } finally {
+          projectList.setAttribute("aria-busy", "false");
+        }
+      }
+
+      loadProjects();
+    </script>
+  </body>
+</html>

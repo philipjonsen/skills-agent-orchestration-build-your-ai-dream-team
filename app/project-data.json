@@ -1,0 +1,32 @@
+{
+  "projects": [
+    {
+      "name": "Contributor Welcome",
+      "owner": "Alex Morgan",
+      "status": "On track",
+      "recentActivity": "Reviewed the first-time contributor checklist",
+      "priority": "Medium"
+    },
+    {
+      "name": "Docs Refresh",
+      "owner": "Priya Shah",
+      "status": "On track",
+      "recentActivity": "Published the updated setup guide for review",
+      "priority": "Low"
+    },
+    {
+      "name": "Community Events",
+      "owner": "Jordan Lee",
+      "status": "At risk",
+      "recentActivity": "Waiting on two speaker confirmations",
+      "priority": "High"
+    },
+    {
+      "name": "Issue Triage",
+      "owner": "Sam Rivera",
+      "status": "Needs attention",
+      "recentActivity": "Tagged the backlog and identified three blockers",
+      "priority": "High"
+    }
+  ]
+}
